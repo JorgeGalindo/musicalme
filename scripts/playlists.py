@@ -7,10 +7,12 @@ Two playlists from Jorge's own listening history. No recommendations.
   Nuevas     50 songs he started playing in the last three months of data,
              most played first.
 
-History = app/public/data/songs.json (Spotify 2009-2022 + Apple Music, written
-by process.py) plus, when present, a newer Apple Music export in data/. For the
-months the Apple export covers, the export wins: songs.json already holds the
-Apple plays of the old export and adding both would count them twice.
+History = app/public/data/songs.json (Spotify 2009-2024 + Apple Music, written
+by process.py) plus, when present, a newer Apple Music export in data/. Up to
+historico.FROZEN_UNTIL songs.json wins (the raw Spotify plays are gone and
+those months can't be rebuilt); from the next month on the export wins, since
+songs.json already holds the Apple plays of an older export and adding both
+would count them twice.
 
 Output: app/public/data/playlists.json (read by the /playlists page and by
 apple_music_sync.py, which copies the lists into Apple Music).
@@ -24,6 +26,8 @@ import json
 from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
+
+from historico import export_start
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "app" / "public" / "data"
@@ -85,17 +89,19 @@ def load_apple_export() -> History:
 
 
 def merge(base: History, apple: History) -> History:
-    """Apple export replaces the base from its first month on."""
+    """Apple export replaces the base from its first month on, never inside the frozen history."""
     if not apple:
         return base
-    first = min(m for months in apple.values() for m in months)
+    first = export_start(min(m for months in apple.values() for m in months))
     merged: History = {}
     for key, months in base.items():
         kept = {m: p for m, p in months.items() if m < first}
         if kept:
             merged[key] = kept
     for key, months in apple.items():
-        merged.setdefault(key, {}).update(months)
+        recent = {m: p for m, p in months.items() if m >= first}
+        if recent:
+            merged.setdefault(key, {}).update(recent)
     return merged
 
 

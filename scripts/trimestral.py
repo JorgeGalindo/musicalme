@@ -5,8 +5,8 @@ Each run looks at data/estado-trimestral.json and does only the next step:
 
   idle, last cycle 90+ days ago  → ask privacy.apple.com for a copy (apple_export request)
   requested                      → see if Apple has it ready; if so download it,
-                                   import it, rebuild the dashboard (when the raw
-                                   Spotify history is in data/), make the playlists,
+                                   import it, rebuild the dashboard on top of the
+                                   history in git (process.py), make the playlists,
                                    copy them into Apple Music and push the JSONs
                                    (Vercel deploys musicalme on every push)
 

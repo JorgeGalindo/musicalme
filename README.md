@@ -4,6 +4,8 @@ Personal music analytics and playlists from my own listening history. 16 years o
 
 Since November 2026 there is no recommendation engine any more. Instead, every quarter the Mac mini asks Apple for a fresh copy of my Apple Music history, updates everything and rebuilds two playlists straight into my Apple Music library. See «Quarterly update» below.
 
+The raw data (Spotify history, Apple «Play Activity», scraped reviews, enrichment caches) was lost on 22 October 2026. Nothing needs it any more: the history up to March 2024, the last month with Spotify plays, lives in the processed JSONs of `app/public/data`, which are in git, and every later month is rebuilt from Apple's exports (see `scripts/historico.py`).
+
 ## What it does
 
 ### Analytics (`/`)
@@ -46,7 +48,8 @@ The page lists both, with a link per song to Apple Music and a link to the real 
 
 ```
 musicalme/
-├── data/                              # All data (gitignored)
+├── data/                              # All data (gitignored; the files below were lost in Oct 2026,
+│                                      #   today it holds the Apple exports and the quarterly state)
 │   ├── Apple Music - ...csv           # Apple Music export
 │   ├── Apple Music Play Activity.csv  # 177MB, per-play events with album
 │   ├── spotify/                       # Spotify extended streaming history
@@ -92,7 +95,7 @@ musicalme/
 │   │   │   └── page.tsx
 │   │   └── playlists/                 # Olvidadas + Nuevas
 │   │       └── page.tsx
-│   └── public/data/                   # Generated JSONs (gitignored)
+│   └── public/data/                   # Generated JSONs (in git: the only copy of 2009–2024)
 │       ├── artist-month.json          # Core: artist × month → hours, plays, songs
 │       ├── songs.json                 # artist × song → plays per month
 │       ├── album-sessions.json        # artist × album × day → unique tracks (3+ only)
@@ -164,7 +167,7 @@ Connected to Vercel — every push to `main` auto-deploys.
 
 **Apple Music** — Privacy export via [privacy.apple.com](https://privacy.apple.com). Oct 2021 – May 2025, ~51k play records. Daily Tracks (artist, song, date, duration, plays, device) + Play Activity (177MB, per-play events with album name).
 
-**Spotify** — Extended streaming history via Spotify privacy settings. Jul 2009 – Feb 2022, ~175k play records. Each entry: timestamp, artist, song, album, ms_played, skipped.
+**Spotify** — Extended streaming history via Spotify privacy settings. Jul 2009 – Feb 2022 (and 25 stray plays until March 2024), ~175k play records. Each entry: timestamp, artist, song, album, ms_played, skipped. The raw files are gone; what they gave is frozen in `app/public/data`.
 
 Combined: **226k plays, 14.3k unique artists, 2009–2025.**
 
@@ -196,7 +199,7 @@ Combined: **226k plays, 14.3k unique artists, 2009–2025.**
 
 1. Ninety days after the last cycle it asks privacy.apple.com for a copy of «Apple Media Services information».
 2. Every following Monday it checks whether Apple has it ready (it takes up to a week). When it is, it downloads it, unpacks it into `data/apple-exports/<date>/` (nested zips included, nothing executed) and copies the daily-tracks CSV to `data/`.
-3. It rebuilds the dashboard with `process.py` (only if the raw Spotify history is in `data/spotify/`; without it `process.py` refuses to write, so 2009–2022 can't be wiped), makes the playlists, copies them into Apple Music and pushes `app/public/data` (Vercel deploys on push).
+3. It rebuilds the dashboard with `process.py` on top of the history in git: up to March 2024 the JSONs stay as they are, and from April 2024 on every month is recomputed from the new export. `process.py` writes nothing if the export disagrees with git in the months both have (more than 10% apart), if it is older than what git has, or if a base JSON is missing. Then it makes the playlists, copies them into Apple Music and pushes `app/public/data` (Vercel deploys on push).
 
 Steps 1, 2 and the Apple Music copy drive Chrome with `claude -p --chrome`: my Claude subscription and the Claude in Chrome extension, no API key. Chrome must be open on the mini with the extension connected and my Apple ID signed in at music.apple.com and privacy.apple.com. If Apple asks to sign in again, or anything fails, I get a notification on the Mac and an email. State lives in `data/estado-trimestral.json`; `python scripts/trimestral.py --now` starts a cycle by hand.
 
@@ -208,7 +211,7 @@ cp ops/com.jorge.musicalme-trimestral.plist ~/Library/LaunchAgents/
 launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.jorge.musicalme-trimestral.plist
 ```
 
-`data/` (raw Spotify history, enrichment caches, reviews) is not in git; the originals are on the MacBook Air.
+`data/` is not in git. The raw Spotify history, enrichment caches and reviews it used to hold were lost in October 2026; with the raw Spotify files back in `data/spotify/`, `process.py` would rebuild everything from scratch again. Until enrichment is rebuilt, artists first heard after May 2025 have no genre or review score, and top albums stay at May 2025.
 
 ## Update workflow
 

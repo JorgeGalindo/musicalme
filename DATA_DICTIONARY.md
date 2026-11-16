@@ -8,6 +8,8 @@
                     │                                          │
                     │  Apple Music  ←──merge──→  Spotify       │
                     │  (2021-2025)              (2009-2022)    │
+                    │  raw files lost Oct 2026: up to 2024-03  │
+                    │  the JSONs in git are the source         │
                     │                                          │
                     │         ↓ process.py ↓                   │
                     │                                          │

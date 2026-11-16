@@ -7,6 +7,12 @@ Generates two core files optimised for client-side filtering:
   - artist-month.json  : every artist × month  → {hours, plays, songs}
   - songs.json         : every artist × song   → {plays, minutes, months:[]}
 Plus lightweight helpers: weekday-month.json, source-month.json
+
+Two modes, chosen by what is in data/:
+  - With the raw Spotify history in data/spotify/: everything is rebuilt from scratch.
+  - Without it (the normal case since the raw data was lost in October 2026): the history up
+    to historico.FROZEN_UNTIL is taken as it is from the JSONs in git, and every later
+    month is rebuilt from the Apple export.
 """
 
 import json
@@ -15,6 +21,9 @@ import sys
 from pathlib import Path
 
 import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from historico import FROZEN_UNTIL, export_start, month_shift  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
@@ -139,13 +148,16 @@ def load_all_tracks() -> pd.DataFrame:
     else:
         df = apple
 
-    # Global filters (across both sources)
-    df = df[~df["artist"].isin(["Wp Sounds"])].copy()
-    df = df[~(df["song"] == "Rain Sounds")].copy()
-
+    df = global_filters(df)
     df = df.sort_values("date").reset_index(drop=True)
     print(f"  Combined: {len(df):,} rows, {df['date'].min().date()} → {df['date'].max().date()}")
     return df
+
+
+def global_filters(df: pd.DataFrame) -> pd.DataFrame:
+    """Filters that apply to every source."""
+    df = df[~df["artist"].isin(["Wp Sounds"])].copy()
+    return df[~(df["song"] == "Rain Sounds")].copy()
 
 
 # ---------------------------------------------------------------------------
@@ -396,8 +408,11 @@ def make_loops(df: pd.DataFrame) -> list[dict]:
 # Recommendations: resurface
 # ---------------------------------------------------------------------------
 
-def make_resurface(df: pd.DataFrame, recent_months: int = 6, min_past_hours: float = 2) -> dict:
-    """Find artists and songs that were loved in the past but dropped off recently.
+def make_resurface(artist_month: list[dict], songs: list[dict], recent_months: int = 6,
+                   min_past_hours: float = 2) -> dict:
+    """Artists and songs that were loved in the past but dropped off recently.
+
+    Built from artist-month.json and songs.json rows, so it works without the raw plays.
 
     Returns:
         {
@@ -405,135 +420,169 @@ def make_resurface(df: pd.DataFrame, recent_months: int = 6, min_past_hours: flo
             "songs": [{artist, song, peakPlays, peakPeriod, lastPlayed, totalPlays}]
         }
     """
-    max_date = df["date"].max()
-    recent_cutoff = max_date - pd.DateOffset(months=recent_months)
-    recent_cutoff_month = recent_cutoff.to_period("M").start_time
+    last = max(r["m"] for r in artist_month)
+    cutoff = month_shift(last, -recent_months)
 
     # --- Artists ---
-    artist_monthly = (
-        df.groupby(["artist", "month"])
-        .agg(hours=("minutes", lambda x: x.sum() / 60), plays=("Play Count", "sum"))
-        .reset_index()
-    )
-    artist_monthly["month_date"] = pd.to_datetime(artist_monthly["month"] + "-01")
+    months_by_artist: dict[str, dict[str, float]] = {}
+    for r in artist_month:
+        months_by_artist.setdefault(r["a"], {})[r["m"]] = r["h"]
+    song_plays: dict[str, dict[str, int]] = {}
+    for r in songs:
+        song_plays.setdefault(r["a"], {})[r["s"]] = sum(v[0] for v in r["pm"].values())
 
-    # Split into past / recent
-    past = artist_monthly[artist_monthly["month_date"] < recent_cutoff_month]
-    recent = artist_monthly[artist_monthly["month_date"] >= recent_cutoff_month]
-
-    # Total hours per artist in past vs recent
-    past_totals = past.groupby("artist").agg(
-        past_hours=("hours", "sum"),
-        past_plays=("plays", "sum"),
-    ).reset_index()
-    recent_totals = recent.groupby("artist").agg(
-        recent_hours=("hours", "sum"),
-    ).reset_index()
-
-    merged = past_totals.merge(recent_totals, on="artist", how="left")
-    merged["recent_hours"] = merged["recent_hours"].fillna(0)
-
-    # Filter: significant past listening + little/no recent
-    candidates = merged[
-        (merged["past_hours"] >= min_past_hours) &
-        (merged["recent_hours"] < 1)  # less than 1h in last 6 months
-    ].copy()
-
-    # Find peak period and last played for each candidate
     artist_results = []
-    for _, row in candidates.iterrows():
-        a = row["artist"]
-        a_data = artist_monthly[artist_monthly["artist"] == a].sort_values("month")
-
-        # Peak: best 3-month window
-        a_data_sorted = a_data.sort_values("hours", ascending=False)
-        peak_months = a_data_sorted.head(3)["month"].tolist()
-        peak_hours = round(a_data_sorted.head(3)["hours"].sum(), 1)
-        peak_period = f"{min(peak_months)} — {max(peak_months)}" if len(peak_months) > 1 else peak_months[0]
-
-        # Last played
-        last_month = a_data["month"].max()
-
-        # Top songs
-        top_songs = (
-            df[df["artist"] == a]
-            .groupby("song")
-            .agg(plays=("Play Count", "sum"))
-            .sort_values("plays", ascending=False)
-            .head(5)
-            .reset_index()
-        )
-        top_songs_list = [{"song": r["song"], "plays": int(r["plays"])} for _, r in top_songs.iterrows()]
-
+    for artist in sorted(months_by_artist):
+        months = months_by_artist[artist]
+        past_hours = sum((h for m, h in months.items() if m < cutoff), 0.0)
+        recent_hours = sum((h for m, h in months.items() if m >= cutoff), 0.0)
+        if not any(m < cutoff for m in months) or past_hours < min_past_hours or recent_hours >= 1:
+            continue
+        peak = sorted(months, key=lambda m: -months[m])[:3]
+        top = sorted(song_plays.get(artist, {}).items(), key=lambda kv: -kv[1])[:5]
         artist_results.append({
-            "artist": a,
-            "totalHours": round(row["past_hours"], 1),
-            "peakHours": peak_hours,
-            "peakPeriod": peak_period,
-            "lastPlayed": last_month,
-            "recentHours": round(row["recent_hours"], 2),
-            "topSongs": top_songs_list,
+            "artist": artist,
+            "totalHours": round(past_hours, 1),
+            "peakHours": round(sum(months[m] for m in peak), 1),
+            "peakPeriod": f"{min(peak)} — {max(peak)}" if len(peak) > 1 else peak[0],
+            "lastPlayed": max(months),
+            "recentHours": round(recent_hours, 2),
+            "topSongs": [{"song": song, "plays": plays} for song, plays in top],
         })
-
-    # Sort by past hours descending
     artist_results.sort(key=lambda x: x["totalHours"], reverse=True)
 
-    # --- Songs ---
-    song_monthly = (
-        df.groupby(["artist", "song", "month"])
-        .agg(plays=("Play Count", "sum"), mins=("minutes", "sum"))
-        .reset_index()
-    )
-    song_monthly["month_date"] = pd.to_datetime(song_monthly["month"] + "-01")
-
-    past_songs = song_monthly[song_monthly["month_date"] < recent_cutoff_month]
-    recent_songs = song_monthly[song_monthly["month_date"] >= recent_cutoff_month]
-
-    past_song_totals = past_songs.groupby(["artist", "song"]).agg(
-        past_plays=("plays", "sum"),
-        past_mins=("mins", "sum"),
-    ).reset_index()
-    recent_song_totals = recent_songs.groupby(["artist", "song"]).agg(
-        recent_plays=("plays", "sum"),
-    ).reset_index()
-
-    song_merged = past_song_totals.merge(recent_song_totals, on=["artist", "song"], how="left")
-    song_merged["recent_plays"] = song_merged["recent_plays"].fillna(0)
-
-    # Filter: at least 10 past plays, 0 recent plays
-    song_candidates = song_merged[
-        (song_merged["past_plays"] >= 10) &
-        (song_merged["recent_plays"] == 0)
-    ].copy()
-
-    # Peak period for each song
+    # --- Songs: at least 10 past plays, none recent ---
     song_results = []
-    for _, row in song_candidates.iterrows():
-        s_data = song_monthly[
-            (song_monthly["artist"] == row["artist"]) & (song_monthly["song"] == row["song"])
-        ].sort_values("plays", ascending=False)
-
-        peak_month = s_data.iloc[0]["month"] if len(s_data) > 0 else ""
-        last_month = s_data["month"].max()
-
+    for r in sorted(songs, key=lambda r: (r["a"], r["s"])):
+        plays = {m: v[0] for m, v in r["pm"].items()}
+        past = sum(p for m, p in plays.items() if m < cutoff)
+        if not any(m < cutoff for m in plays) or past < 10 or sum(p for m, p in plays.items() if m >= cutoff):
+            continue
         song_results.append({
-            "artist": row["artist"],
-            "song": row["song"],
-            "totalPlays": int(row["past_plays"]),
-            "peakPeriod": peak_month,
-            "lastPlayed": last_month,
+            "artist": r["a"],
+            "song": r["s"],
+            "totalPlays": past,
+            "peakPeriod": max(sorted(plays), key=lambda m: plays[m]),
+            "lastPlayed": max(plays),
         })
-
     song_results.sort(key=lambda x: x["totalPlays"], reverse=True)
 
     return {
         "artists": artist_results[:50],
         "songs": song_results[:80],
-        "meta": {
-            "recentCutoff": recent_cutoff.strftime("%Y-%m"),
-            "recentMonths": recent_months,
-        },
+        "meta": {"recentCutoff": cutoff, "recentMonths": recent_months},
     }
+
+
+# ---------------------------------------------------------------------------
+# Without the raw Spotify history: build on the JSONs in git
+# ---------------------------------------------------------------------------
+
+BASE_FILES = ["artist-month.json", "songs.json", "weekday-month.json", "source-month.json",
+              "hourly-month.json", "loops.json"]
+SORT_KEYS = {"artist-month.json": ("a", "m"), "weekday-month.json": ("a", "w", "m"),
+             "source-month.json": ("a", "src", "m")}
+
+
+def merge_rows(base: list[dict], new: list[dict], since: str, keys: tuple | None = None) -> list[dict]:
+    """Base rows before `since` + rows computed from the export from `since` on."""
+    rows = [r for r in base if r["m"] < since] + new
+    if keys:
+        rows.sort(key=lambda r: tuple(r[k] for k in keys))
+    return rows
+
+
+def merge_songs(base: list[dict], new: list[dict], since: str) -> list[dict]:
+    """songs.json keeps one row per song with its months inside: merge month by month."""
+    months: dict[tuple[str, str], dict] = {}
+    for r in base:
+        kept = {m: v for m, v in r["pm"].items() if m < since}
+        if kept:
+            months[(r["a"], r["s"])] = kept
+    for r in new:
+        months.setdefault((r["a"], r["s"]), {}).update(r["pm"])
+    rows = [{"a": a, "s": s, "pm": dict(sorted(pm.items()))} for (a, s), pm in sorted(months.items())]
+    rows.sort(key=lambda r: sum(v[0] for v in r["pm"].values()), reverse=True)
+    return rows
+
+
+def plays_by_month(rows: list[dict]) -> dict[str, int]:
+    out: dict[str, int] = {}
+    for r in rows:
+        out[r["m"]] = out.get(r["m"], 0) + r["p"]
+    return out
+
+
+def check_overlap(base_am: list[dict], new_am: list[dict], since: str, base_last: str) -> None:
+    """Months both the base and the export have (Apple only) must agree; the base's last month
+    is left out because the old export may have ended halfway through it."""
+    base, new = plays_by_month(base_am), plays_by_month(new_am)
+    months = [m for m in sorted(base) if since <= m < base_last]
+    if not months:
+        return
+    total_base, total_new = sum(base[m] for m in months), sum(new.get(m, 0) for m in months)
+    print(f"  Solape {months[0]} → {months[-1]}: {total_base:,} escuchas en git, {total_new:,} en el export")
+    off = [(m, base[m], new.get(m, 0)) for m in months if base[m] >= 200 and abs(new.get(m, 0) - base[m]) > 0.3 * base[m]]
+    if abs(total_new - total_base) > 0.1 * total_base or off:
+        detail = "; ".join(f"{m}: {b:,} → {n:,}" for m, b, n in off[:6])
+        sys.exit(f"El export no cuadra con lo que hay en git en los meses que comparten "
+                 f"({total_base:,} → {total_new:,} escuchas{'; ' + detail if detail else ''}). No escribo nada.")
+
+
+def build_on_base(out_dir: Path | None = None) -> dict:
+    """Outputs = what git has up to FROZEN_UNTIL + the Apple export from the next month on."""
+    out_dir = out_dir or OUT_DIR
+    base = {}
+    for name in BASE_FILES:
+        path = out_dir / name
+        if not path.exists():
+            sys.exit(f"Falta {name} en {out_dir}: es la única copia del historial anterior a "
+                     f"{month_shift(FROZEN_UNTIL, 1)}, así que no escribo nada.")
+        base[name] = json.loads(path.read_text())
+    base_months = sorted({r["m"] for r in base["artist-month.json"]})
+    if not base_months or base_months[0] > "2009-12" or base_months[-1] < FROZEN_UNTIL:
+        sys.exit(f"La base de {out_dir} no cubre 2009 → {FROZEN_UNTIL}: no escribo nada.")
+
+    df = global_filters(load_apple_music())
+    first, last = df["month"].min(), df["month"].max()
+    since = export_start(first)
+    if last < base_months[-1]:
+        sys.exit(f"El export de Apple llega hasta {last} y lo que hay en git hasta {base_months[-1]}: "
+                 "parece un export antiguo, no escribo nada.")
+    new = df[df["month"] >= since]
+    print(f"  Historial de git hasta {month_shift(since, -1)} + export de Apple {since} → {last} ({len(new):,} filas)")
+
+    new_am = make_artist_month(new)
+    check_overlap(base["artist-month.json"], new_am, since, base_months[-1])
+    outputs = {
+        "artist-month.json": merge_rows(base["artist-month.json"], new_am, since, SORT_KEYS["artist-month.json"]),
+        "songs.json": merge_songs(base["songs.json"], make_songs(new), since),
+        "weekday-month.json": merge_rows(base["weekday-month.json"], make_weekday_month(new), since,
+                                         SORT_KEYS["weekday-month.json"]),
+        "source-month.json": merge_rows(base["source-month.json"], make_source_month(new), since,
+                                        SORT_KEYS["source-month.json"]),
+        "hourly-month.json": merge_rows(base["hourly-month.json"], make_hourly_month(new), since),
+        "loops.json": sorted(merge_rows(base["loops.json"], make_loops(new), since), key=lambda r: -r["p"]),
+    }
+    outputs["resurface.json"] = make_resurface(outputs["artist-month.json"], outputs["songs.json"])
+    return outputs
+
+
+def build_from_scratch() -> dict:
+    """With the raw Spotify history in data/spotify/: everything from the raw plays."""
+    print("Loading data...")
+    df = load_all_tracks()
+    print(f"  {len(df):,} rows, {df['date'].min().date()} → {df['date'].max().date()}")
+    outputs = {
+        "artist-month.json": make_artist_month(df),
+        "songs.json": make_songs(df),
+        "weekday-month.json": make_weekday_month(df),
+        "source-month.json": make_source_month(df),
+        "hourly-month.json": make_hourly_month(df),
+        "loops.json": make_loops(df),
+    }
+    outputs["resurface.json"] = make_resurface(outputs["artist-month.json"], outputs["songs.json"])
+    return outputs
 
 
 # ---------------------------------------------------------------------------
@@ -542,29 +591,15 @@ def make_resurface(df: pd.DataFrame, recent_months: int = 6, min_past_hours: flo
 
 def main():
     os.makedirs(OUT_DIR, exist_ok=True)
-
-    # Guards: the raw Spotify history (2009-2022) and the enrichment caches only
-    # live in data/ on the MacBook Air. Without Spotify, rewriting the JSONs
-    # would silently erase thirteen years from the dashboard.
     if not DAILY_TRACKS.exists():
         sys.exit(f"Falta {DAILY_TRACKS.name} en data/: importa un export de Apple (apple_export.py import).")
-    if not any(SPOTIFY_DIR.glob("Streaming_History_Audio_*.json")):
-        sys.exit("Falta data/spotify/Streaming_History_Audio_*.json (está en el Air). "
-                 "Sin él el panel perdería 2009-2022, así que no escribo nada.")
 
-    print("Loading data...")
-    df = load_all_tracks()
-    print(f"  {len(df):,} rows, {df['date'].min().date()} → {df['date'].max().date()}")
+    if any(SPOTIFY_DIR.glob("Streaming_History_Audio_*.json")):
+        outputs = build_from_scratch()
+    else:
+        print("Sin el historial bruto de Spotify: construyo sobre lo que hay en git.")
+        outputs = build_on_base()
 
-    outputs = {
-        "artist-month.json": make_artist_month(df),
-        "songs.json": make_songs(df),
-        "weekday-month.json": make_weekday_month(df),
-        "source-month.json": make_source_month(df),
-        "hourly-month.json": make_hourly_month(df),
-        "loops.json": make_loops(df),
-        "resurface.json": make_resurface(df),
-    }
     if (DATA_DIR / "artists-enriched.json").exists():
         outputs["artist-genres.json"] = make_artist_genres(DATA_DIR / "artists-enriched.json",
                                                            DATA_DIR / "artists-discogs.json")

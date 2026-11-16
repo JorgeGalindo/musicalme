@@ -16,13 +16,19 @@ def song(artist, title):
 
 
 class MergeTests(unittest.TestCase):
-    def test_apple_export_replaces_the_base_from_its_first_month(self):
-        base = {song("A", "x"): {"2015-01": 5, "2021-11": 3}, song("B", "y"): {"2022-01": 2}}
-        apple = {song("A", "x"): {"2021-11": 4, "2026-10": 1}, song("C", "z"): {"2026-10": 6}}
+    def test_apple_export_replaces_the_base_only_after_the_frozen_history(self):
+        # Up to 2024-03 the base wins (it holds Spotify plays nobody can rebuild); later, the export.
+        base = {song("A", "x"): {"2015-01": 5, "2021-11": 3, "2024-06": 2}, song("B", "y"): {"2024-05": 2}}
+        apple = {song("A", "x"): {"2021-11": 4, "2024-06": 7, "2026-10": 1}, song("C", "z"): {"2026-10": 6}}
         merged = playlists.merge(base, apple)
-        self.assertEqual(merged[song("A", "x")], {"2015-01": 5, "2021-11": 4, "2026-10": 1})
+        self.assertEqual(merged[song("A", "x")], {"2015-01": 5, "2021-11": 3, "2024-06": 7, "2026-10": 1})
         self.assertNotIn(song("B", "y"), merged)  # only had months the export covers
         self.assertEqual(merged[song("C", "z")], {"2026-10": 6})
+
+    def test_an_export_that_starts_late_keeps_the_base_months_before_it(self):
+        base = {song("A", "x"): {"2024-06": 2, "2025-03": 1}}
+        apple = {song("A", "x"): {"2025-03": 4}}
+        self.assertEqual(playlists.merge(base, apple)[song("A", "x")], {"2024-06": 2, "2025-03": 4})
 
     def test_without_export_the_base_is_used_as_is(self):
         base = {song("A", "x"): {"2015-01": 5}}
