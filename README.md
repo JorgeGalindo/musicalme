@@ -195,13 +195,13 @@ Combined: **226k plays, 14.3k unique artists, 2009–2025.**
 
 ## Quarterly update
 
-`scripts/trimestral.py` runs every Monday at 10:00 on the Mac mini (`ops/com.jorge.musicalme-trimestral.plist`) and only does the step that's due:
+`scripts/trimestral.py` runs every day at 10:00 on the Mac mini (`ops/com.jorge.musicalme-trimestral.plist`) and only does the step that's due:
 
-1. Ninety days after the last cycle it asks privacy.apple.com for a copy of «Apple Media Services information».
-2. Every following Monday it checks whether Apple has it ready (it takes up to a week). When it is, it downloads it, unpacks it into `data/apple-exports/<date>/` (nested zips included, nothing executed) and copies the daily-tracks CSV to `data/`.
+1. On the first Monday ninety days after the last cycle it asks privacy.apple.com for a copy of «Apple Media Services information».
+2. Every day it looks in Gmail for Apple's «Your download request is complete» (up to a week; on Mondays it also checks the page). Apple deletes the copy two weeks later, so from that email on it tries the download every day, and if Apple wants me to sign in the alert says when the copy expires. Then it downloads it, unpacks it into `data/apple-exports/<date>/` (nested zips included, nothing executed) and copies the daily-tracks CSV to `data/`.
 3. It rebuilds the dashboard with `process.py` on top of the history in git: up to March 2024 the JSONs stay as they are, and from April 2024 on every month is recomputed from the new export. `process.py` writes nothing if the export disagrees with git in the months both have (more than 10% apart), if it is older than what git has, or if a base JSON is missing. Then it makes the playlists, copies them into Apple Music and pushes `app/public/data` (Vercel deploys on push).
 
-Steps 1, 2 and the Apple Music copy drive Chrome with `claude -p --chrome`: my Claude subscription and the Claude in Chrome extension, no API key. Chrome must be open on the mini with the extension connected and my Apple ID signed in at music.apple.com and privacy.apple.com. If Apple asks to sign in again, or anything fails, I get a notification on the Mac and an email. State lives in `data/estado-trimestral.json`; `python scripts/trimestral.py --now` starts a cycle by hand.
+Steps 1, 2 and the Apple Music copy drive Chrome with `claude -p --chrome`: my Claude subscription and the Claude in Chrome extension, no API key. Chrome must be open on the mini with the extension connected and my Apple ID signed in at music.apple.com and privacy.apple.com. If Apple asks to sign in again, or anything fails, I get a notification on the Mac and an email. State lives in `data/estado-trimestral.json`; `python scripts/trimestral.py --now` goes to privacy.apple.com right away, to ask for a copy or download it.
 
 Setup on the mini:
 

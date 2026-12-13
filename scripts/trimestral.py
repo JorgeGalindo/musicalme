@@ -1,10 +1,13 @@
 """
-Quarterly musicalme update, run every week by launchd (ops/com.jorge.musicalme-trimestral.plist).
+Quarterly musicalme update, run every day by launchd (ops/com.jorge.musicalme-trimestral.plist).
 
 Each run looks at data/estado-trimestral.json and does only the next step:
 
-  idle, last cycle 90+ days ago  → ask privacy.apple.com for a copy (apple_export request)
-  requested                      → see if Apple has it ready; if so download it,
+  idle, last cycle 90+ days ago  → on Mondays, ask privacy.apple.com for a copy
+                                   (apple_export request)
+  requested                      → look in Gmail for Apple's «ready» email (and on
+                                   Mondays in privacy.apple.com too); once it's
+                                   there, every day until it works: download it,
                                    import it, rebuild the dashboard on top of the
                                    history in git (process.py), make the playlists,
                                    copy them into Apple Music and push the JSONs
@@ -14,7 +17,7 @@ Apple asking to sign in again, or any failure, reaches Jorge as a Mac
 notification and an email. Nothing else needs him.
 
     python scripts/trimestral.py          # what launchd runs
-    python scripts/trimestral.py --now    # start a cycle today, whatever the date
+    python scripts/trimestral.py --now    # go to privacy.apple.com today, whatever the date or the email
 """
 
 from __future__ import annotations
@@ -36,7 +39,7 @@ from automation import ROOT, avisar  # noqa: E402
 STATE = ROOT / "data" / "estado-trimestral.json"
 EVERY = timedelta(days=90)
 PYTHON = sys.executable
-RELANZAR = "cd ~/repos/musicalme && .venv/bin/python scripts/trimestral.py"
+RELANZAR = "cd ~/repos/musicalme && .venv/bin/python scripts/trimestral.py --now"
 
 
 def load_state() -> dict:
@@ -57,6 +60,10 @@ def now() -> datetime:
 def due(state: dict) -> bool:
     last = state.get("last_cycle")
     return last is None or now() - datetime.fromisoformat(last) >= EVERY
+
+
+def is_monday() -> bool:
+    return datetime.now().weekday() == 0
 
 
 def run_script(name: str, *args: str) -> subprocess.CompletedProcess:
@@ -98,7 +105,7 @@ def update_everything() -> str:
 
 def step(state: dict, force: bool = False) -> dict:
     if state["status"] == "idle":
-        if not (force or due(state)):
+        if not (force or (due(state) and is_monday())):
             return state
         r = apple_export.request()
         print(f"request → {r['status']}: {r['detail']}")
@@ -111,6 +118,17 @@ def step(state: dict, force: bool = False) -> dict:
         else:
             avisar("No pude pedir tus datos a Apple", r["detail"])
         return state
+
+    expires = None
+    if not force:
+        try:
+            expires = apple_export.ready_email(datetime.fromisoformat(state["requested_at"]))
+            print(f"correo de Apple → {f'lista hasta {expires:%d/%m %H:%M}' if expires else 'aún no ha llegado'}")
+        except Exception as exc:  # Gmail down: Monday's look at the page still covers it
+            print(f"correo de Apple → no se pudo mirar: {exc}")
+        if expires is None and not is_monday():
+            return state
+    plazo = f"Caduca el {expires.astimezone():%d/%m a las %H:%M}. " if expires else ""
 
     r = apple_export.check()
     print(f"check → {r['status']}: {r['detail']}")
@@ -125,20 +143,21 @@ def step(state: dict, force: bool = False) -> dict:
         state.update(status="idle", requested_at=None)  # the request vanished; ask again next run
     elif r["status"] == "login_required":
         avisar("Apple pide iniciar sesión",
-               "Tu copia de datos puede estar lista, pero privacy.apple.com pide iniciar sesión en el "
+               ("Tu copia de datos está lista" if expires else "Tu copia de datos puede estar lista")
+               + f", pero privacy.apple.com pide iniciar sesión. {plazo}Inicia sesión en el "
                f"Chrome del mini y lánzalo en ese momento: {RELANZAR}\n\n{r['detail']}")
     elif r["status"] == "pending":
         requested = datetime.fromisoformat(state["requested_at"])
         if now() - requested > timedelta(days=21):
             avisar("Apple tarda más de lo normal", f"Pedida el {requested:%d/%m}. {r['detail']}")
     else:
-        avisar("No pude comprobar tus datos de Apple", r["detail"])
+        avisar("No pude comprobar tus datos de Apple", plazo + r["detail"])
     return state
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.strip().splitlines()[0])
-    parser.add_argument("--now", action="store_true", help="start a cycle today")
+    parser.add_argument("--now", action="store_true", help="go to privacy.apple.com today")
     args = parser.parse_args()
     print(f"— {datetime.now():%Y-%m-%d %H:%M}")
     state = load_state()

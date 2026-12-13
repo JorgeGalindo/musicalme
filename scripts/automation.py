@@ -11,6 +11,7 @@ privacy.apple.com. When Apple asks to sign in again, the prompt returns
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 from pathlib import Path
 
@@ -27,15 +28,20 @@ class ClaudeError(RuntimeError):
 def claude(prompt: str, schema: dict, *, chrome: bool = False, tools: list[str] | None = None,
            model: str = "claude-sonnet-5-5", timeout: int = 3600) -> dict:
     """Run `claude -p` and return its structured output (validated by --json-schema)."""
+    # The claude.ai connectors (Gmail) load in the background and their tools are deferred:
+    # without ToolSearch and MCP_CONNECTION_NONBLOCKING=false the model never sees them.
+    allowed = ["ToolSearch", *tools] if tools else []
+    env = {**os.environ, "MCP_CONNECTION_NONBLOCKING": "false"} if tools else None
     cmd = [CLAUDE, "-p", "--model", model, "--output-format", "json",
-           "--json-schema", json.dumps(schema), "--no-session-persistence", "--tools", ""]
-    allowed = list(tools or [])
+           "--json-schema", json.dumps(schema), "--no-session-persistence",
+           "--tools", "ToolSearch" if tools else ""]
     if chrome:
         cmd.append("--chrome")
         allowed.append(CHROME_TOOLS)
     if allowed:
         cmd += ["--allowedTools", *allowed]
-    run = subprocess.run(cmd, input=prompt, capture_output=True, text=True, timeout=timeout, cwd=ROOT)
+    run = subprocess.run(cmd, input=prompt, capture_output=True, text=True, timeout=timeout, cwd=ROOT,
+                         env=env)
     if run.returncode:
         raise ClaudeError(f"claude -p falló ({run.returncode}): {(run.stderr or run.stdout)[-600:]}")
     reply = json.loads(run.stdout)
@@ -45,18 +51,22 @@ def claude(prompt: str, schema: dict, *, chrome: bool = False, tools: list[str] 
     return out
 
 
-def avisar(asunto: str, cuerpo: str) -> None:
-    """Notification on the Mac and an email to Jorge (he follows from the phone)."""
+def avisar(asunto: str, cuerpo: str) -> bool:
+    """Notification on the Mac and an email to Jorge (he follows from the phone). True if the email went out."""
     subprocess.run(["/usr/bin/osascript", "-e", "on run argv", "-e",
                     'display notification (item 2 of argv) with title (item 1 of argv)', "-e", "end run",
                     f"musicalme · {asunto}", cuerpo[:200]], capture_output=True)
     try:
-        claude(
+        reply = claude(
             f"Envía un correo con mcp__claude_ai_Gmail__send_message a {AVISAR_A}. "
             f"Asunto: «musicalme · {asunto}». Cuerpo, tal cual:\n\n{cuerpo}\n\n"
-            'Responde {"sent": true} si se envió.',
+            'Responde {"sent": true} solo si la herramienta confirma el envío; si no, {"sent": false}.',
             {"type": "object", "properties": {"sent": {"type": "boolean"}}, "required": ["sent"]},
             tools=["mcp__claude_ai_Gmail__send_message"], model="claude-haiku-5-5", timeout=600,
         )
+        if reply["sent"]:
+            return True
+        print("  (correo no enviado: Gmail no confirmó el envío)")
     except (ClaudeError, subprocess.TimeoutExpired, json.JSONDecodeError) as exc:
         print(f"  (correo no enviado: {exc})")
+    return False
