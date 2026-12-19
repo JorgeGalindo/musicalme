@@ -46,7 +46,7 @@ No borres ni modifiques ninguna otra playlist ni nada de la biblioteca salvo lo 
 Tarea: deja en la biblioteca de Jorge una playlist llamada exactamente «{playlist['name']}» con estas {len(playlist['tracks'])} canciones y en este orden.
 - Si ya existe, quítale todas sus canciones y rellénala de nuevo (no la borres: su enlace debe seguir siendo el mismo).
 - Si no existe, créala con la descripción: «{playlist['description']}».
-- Para cada canción, búscala en Apple Music y añade la que coincida en artista y título (sin importar mayúsculas ni tildes). Prefiere la versión de estudio original; no uses directos, remixes ni versiones karaoke salvo que el título los pida. Si no encuentras una coincidencia clara, no añadas nada y apúntala en «not_found» tal cual aparece abajo.
+- Para cada canción, búscala en Apple Music y añade la que coincida en artista y título (sin importar mayúsculas ni tildes). Prefiere la versión de estudio original; no uses directos, remixes ni versiones karaoke salvo que el título los pida. No añadas canciones que salgan en gris o sin duración (no se pueden reproducir): busca otra edición del mismo tema. Si no encuentras una coincidencia clara, no añadas nada y apúntala en «not_found» tal cual aparece abajo.
 
 Canciones:
 {tracks}
