@@ -358,8 +358,9 @@
      "last_month": "2023-12"
     }
    ],
-   "apple_url": null,
-   "synced_at": null
+   "apple_url": "https://music.apple.com/es/library/playlist/p.9oDKW34HNvDDYr",
+   "synced_at": "2026-12-19T09:42:33+00:00",
+   "not_found": []
   },
   {
    "id": "nuevas",
@@ -458,8 +459,9 @@
      "last_month": "2026-12"
     }
    ],
-   "apple_url": null,
-   "synced_at": null
+   "apple_url": "https://music.apple.com/es/library/playlist/p.NJZr39biPDqqYX",
+   "synced_at": "2026-12-19T09:39:49+00:00",
+   "not_found": []
   }
  ],
  "history": {
