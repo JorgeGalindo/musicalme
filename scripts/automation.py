@@ -19,6 +19,8 @@ ROOT = Path(__file__).resolve().parent.parent
 CLAUDE = str(Path.home() / ".local/bin/claude")
 CHROME_TOOLS = "mcp__claude-in-chrome"
 AVISAR_A = "jorgegalindoalfonso@gmail.com"
+# The Air's Chrome is connected to the same account: without this, a headless run has no browser to pick.
+ELIGE_CHROME = ("Si las herramientas dicen que hay varios Chrome conectados y ninguno elegido, elige con select_browser el de deviceId add83ad1-3f9f-477a-8ce9-1d10539d3496, que es el de este Mac (comprobado el 15-12-2026). Si ese no está entre los conectados, no elijas otro: responde status «error» y dilo en «detail».")
 
 
 class ClaudeError(RuntimeError):

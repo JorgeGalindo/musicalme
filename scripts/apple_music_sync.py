@@ -19,7 +19,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from automation import claude  # noqa: E402
+from automation import ELIGE_CHROME, claude  # noqa: E402
 from playlists import PLAYLISTS  # noqa: E402
 
 SCHEMA = {
@@ -39,6 +39,7 @@ SCHEMA = {
 def prompt_for(playlist: dict) -> str:
     tracks = "\n".join(f"{i}. {t['artist']} — {t['song']}" for i, t in enumerate(playlist["tracks"], 1))
     return f"""Trabajas en el Chrome de Jorge con las herramientas de Claude in Chrome, en https://music.apple.com/es/ con su cuenta. Abre una pestaña nueva y no toques las demás.
+{ELIGE_CHROME}
 Si la web pide iniciar sesión, una contraseña o un código, no lo intentes: responde status «login_required».
 No borres ni modifiques ninguna otra playlist ni nada de la biblioteca salvo lo que se describe aquí.
 
