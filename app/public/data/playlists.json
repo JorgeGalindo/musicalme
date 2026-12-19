@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-11-07T11:46:24+00:00",
- "data_through": "2025-05",
+ "generated_at": "2026-12-19T09:33:11+00:00",
+ "data_through": "2026-12",
  "playlists": [
   {
    "id": "olvidadas",
@@ -8,354 +8,354 @@
    "description": "Canciones que escuchaste mucho y llevas dos años o más sin poner.",
    "tracks": [
     {
-     "artist": "Exlovers",
-     "song": "You Forget So Easily",
-     "plays": 164,
-     "first_month": "2013-01",
-     "last_month": "2018-12"
+     "artist": "The National",
+     "song": "Lemonworld",
+     "plays": 146,
+     "first_month": "2011-02",
+     "last_month": "2024-01"
     },
     {
-     "artist": "The Postal Service",
-     "song": "Such Great Heights",
-     "plays": 111,
-     "first_month": "2010-04",
-     "last_month": "2022-08"
+     "artist": "The National",
+     "song": "Don't Swallow the Cap",
+     "plays": 105,
+     "first_month": "2013-06",
+     "last_month": "2024-11"
     },
     {
-     "artist": "Meursault",
-     "song": "Untitled",
-     "plays": 98,
-     "first_month": "2012-09",
+     "artist": "M83",
+     "song": "Midnight City",
+     "plays": 103,
+     "first_month": "2012-02",
+     "last_month": "2023-11"
+    },
+    {
+     "artist": "The Hotelier",
+     "song": "Your Deep Rest",
+     "plays": 89,
+     "first_month": "2014-03",
+     "last_month": "2024-07"
+    },
+    {
+     "artist": "Two Door Cinema Club",
+     "song": "What You Know",
+     "plays": 87,
+     "first_month": "2011-01",
+     "last_month": "2023-11"
+    },
+    {
+     "artist": "Modest Mouse",
+     "song": "Float On",
+     "plays": 83,
+     "first_month": "2010-10",
+     "last_month": "2024-03"
+    },
+    {
+     "artist": "Low",
+     "song": "Clarence White",
+     "plays": 79,
+     "first_month": "2013-04",
+     "last_month": "2024-04"
+    },
+    {
+     "artist": "Yeah Yeah Yeahs",
+     "song": "Maps",
+     "plays": 77,
+     "first_month": "2015-08",
+     "last_month": "2024-12"
+    },
+    {
+     "artist": "J. Tillman",
+     "song": "Firstborn",
+     "plays": 74,
+     "first_month": "2012-03",
+     "last_month": "2023-07"
+    },
+    {
+     "artist": "Vetusta Morla",
+     "song": "Los días raros",
+     "plays": 74,
+     "first_month": "2011-06",
+     "last_month": "2012-12"
+    },
+    {
+     "artist": "Babasonicos",
+     "song": "Putita",
+     "plays": 73,
+     "first_month": "2012-01",
+     "last_month": "2021-01"
+    },
+    {
+     "artist": "Babasonicos",
+     "song": "Un Flash",
+     "plays": 69,
+     "first_month": "2012-01",
+     "last_month": "2021-05"
+    },
+    {
+     "artist": "Japandroids",
+     "song": "The Nights of Wine and Roses",
+     "plays": 66,
+     "first_month": "2012-08",
+     "last_month": "2024-12"
+    },
+    {
+     "artist": "The Cinematic Orchestra",
+     "song": "Familiar Ground",
+     "plays": 66,
+     "first_month": "2010-07",
+     "last_month": "2021-09"
+    },
+    {
+     "artist": "Camera Obscura",
+     "song": "French Navy",
+     "plays": 65,
+     "first_month": "2010-07",
+     "last_month": "2024-05"
+    },
+    {
+     "artist": "Low",
+     "song": "Just Make It Stop",
+     "plays": 64,
+     "first_month": "2013-04",
+     "last_month": "2024-10"
+    },
+    {
+     "artist": "Cruz Cafuné",
+     "song": "Mango",
+     "plays": 60,
+     "first_month": "2017-04",
+     "last_month": "2024-08"
+    },
+    {
+     "artist": "Deluxe",
+     "song": "Historia universal (El amor no es lo que piensas)",
+     "plays": 59,
+     "first_month": "2011-08",
+     "last_month": "2022-01"
+    },
+    {
+     "artist": "J Balvin",
+     "song": "Brillo",
+     "plays": 59,
+     "first_month": "2018-07",
+     "last_month": "2020-12"
+    },
+    {
+     "artist": "Vetusta Morla",
+     "song": "Canción de vuelta",
+     "plays": 59,
+     "first_month": "2011-06",
+     "last_month": "2012-12"
+    },
+    {
+     "artist": "Antònia Font",
+     "song": "Focs artificials",
+     "plays": 58,
+     "first_month": "2010-10",
+     "last_month": "2024-11"
+    },
+    {
+     "artist": "High Highs",
+     "song": "Open Season",
+     "plays": 58,
+     "first_month": "2012-08",
+     "last_month": "2016-12"
+    },
+    {
+     "artist": "Kokoshca",
+     "song": "La Fuerza",
+     "plays": 58,
+     "first_month": "2012-03",
+     "last_month": "2024-07"
+    },
+    {
+     "artist": "Love",
+     "song": "A House Is Not A Motel",
+     "plays": 58,
+     "first_month": "2010-09",
+     "last_month": "2016-04"
+    },
+    {
+     "artist": "Love of Lesbian",
+     "song": "Incendios de nieve",
+     "plays": 58,
+     "first_month": "2010-10",
+     "last_month": "2021-04"
+    },
+    {
+     "artist": "The Strokes",
+     "song": "Someday",
+     "plays": 58,
+     "first_month": "2010-12",
      "last_month": "2023-03"
     },
     {
-     "artist": "Nouvelle Vague",
-     "song": "Dance With Me",
-     "plays": 98,
-     "first_month": "2012-03",
-     "last_month": "2020-09"
-    },
-    {
      "artist": "The Tallest Man On Earth",
-     "song": "Burden of Tomorrow",
-     "plays": 93,
+     "song": "You're Going Back",
+     "plays": 58,
      "first_month": "2010-10",
      "last_month": "2018-02"
     },
     {
-     "artist": "Jamie xx",
-     "song": "Loud Places",
-     "plays": 92,
-     "first_month": "2015-03",
-     "last_month": "2021-09"
+     "artist": "Future Islands",
+     "song": "Tin Man",
+     "plays": 57,
+     "first_month": "2014-04",
+     "last_month": "2024-05"
     },
     {
-     "artist": "Eels",
-     "song": "Not Ready Yet",
-     "plays": 89,
-     "first_month": "2012-01",
-     "last_month": "2023-03"
+     "artist": "Jamiroquai",
+     "song": "Virtual Insanity - Remastered",
+     "plays": 57,
+     "first_month": "2010-10",
+     "last_month": "2018-05"
     },
     {
-     "artist": "The Tallest Man On Earth",
-     "song": "The Dreamer",
-     "plays": 89,
-     "first_month": "2010-12",
+     "artist": "Meursault",
+     "song": "Dearly Distracted",
+     "plays": 57,
+     "first_month": "2012-09",
+     "last_month": "2020-11"
+    },
+    {
+     "artist": "Nils Frahm",
+     "song": "You",
+     "plays": 57,
+     "first_month": "2013-12",
+     "last_month": "2024-02"
+    },
+    {
+     "artist": "Phoenix",
+     "song": "Lisztomania",
+     "plays": 57,
+     "first_month": "2010-07",
      "last_month": "2022-11"
     },
     {
      "artist": "The Cinematic Orchestra",
-     "song": "To Build A Home",
-     "plays": 86,
+     "song": "Child Song",
+     "plays": 57,
      "first_month": "2012-02",
-     "last_month": "2021-09"
+     "last_month": "2024-10"
     },
     {
-     "artist": "Major Lazer",
-     "song": "Lean On (feat. MØ & DJ Snake)",
-     "plays": 84,
-     "first_month": "2015-06",
-     "last_month": "2021-08"
-    },
-    {
-     "artist": "Creedence Clearwater Revival",
-     "song": "Have You Ever Seen The Rain",
-     "plays": 83,
-     "first_month": "2011-12",
-     "last_month": "2021-06"
-    },
-    {
-     "artist": "Meursault",
-     "song": "Settling",
-     "plays": 82,
-     "first_month": "2012-09",
-     "last_month": "2020-11"
-    },
-    {
-     "artist": "The Kinks",
-     "song": "This Time Tomorrow",
-     "plays": 82,
-     "first_month": "2011-04",
-     "last_month": "2023-04"
-    },
-    {
-     "artist": "Asaf Avidan & the Mojos",
-     "song": "One Day / Reckoning Song (Wankelmut Remix) [Radio Edit]",
-     "plays": 81,
-     "first_month": "2012-07",
-     "last_month": "2018-02"
-    },
-    {
-     "artist": "Chamberlin",
-     "song": "Giving Up the Gun",
-     "plays": 80,
-     "first_month": "2012-05",
-     "last_month": "2017-03"
-    },
-    {
-     "artist": "Florence + The Machine",
-     "song": "Dog Days Are Over",
-     "plays": 80,
-     "first_month": "2011-10",
-     "last_month": "2021-08"
-    },
-    {
-     "artist": "Babasonicos",
-     "song": "Fizz",
-     "plays": 79,
-     "first_month": "2012-01",
-     "last_month": "2022-02"
-    },
-    {
-     "artist": "Babasonicos",
-     "song": "Carismático",
-     "plays": 78,
-     "first_month": "2012-01",
-     "last_month": "2022-01"
-    },
-    {
-     "artist": "Love",
-     "song": "Maybe The People Would Be The Times Or Between Clark And Hilldale",
-     "plays": 78,
-     "first_month": "2013-02",
-     "last_month": "2015-09"
-    },
-    {
-     "artist": "Major Lazer",
-     "song": "Get Free",
-     "plays": 77,
-     "first_month": "2012-07",
-     "last_month": "2021-10"
-    },
-    {
-     "artist": "Mando Diao",
-     "song": "Mean Street - MTV Unplugged",
-     "plays": 77,
-     "first_month": "2011-01",
-     "last_month": "2021-10"
-    },
-    {
-     "artist": "Vetusta Morla",
-     "song": "Boca en la tierra",
-     "plays": 77,
-     "first_month": "2011-06",
-     "last_month": "2012-12"
-    },
-    {
-     "artist": "Kanye West",
-     "song": "Lost In The World",
-     "plays": 75,
-     "first_month": "2011-02",
-     "last_month": "2022-01"
-    },
-    {
-     "artist": "The Middle East",
-     "song": "Jesus Came To My Birthday Party",
-     "plays": 75,
-     "first_month": "2012-02",
-     "last_month": "2019-06"
-    },
-    {
-     "artist": "Vetusta Morla",
-     "song": "Maldita dulzura",
-     "plays": 75,
-     "first_month": "2011-06",
-     "last_month": "2012-12"
-    },
-    {
-     "artist": "The Killers",
-     "song": "Read My Mind",
-     "plays": 74,
-     "first_month": "2010-09",
-     "last_month": "2022-12"
-    },
-    {
-     "artist": "Modest Mouse",
-     "song": "The World At Large",
-     "plays": 70,
-     "first_month": "2010-10",
-     "last_month": "2023-01"
-    },
-    {
-     "artist": "T. Rex",
-     "song": "Cosmic Dancer - Single-Vocal Mix",
-     "plays": 70,
-     "first_month": "2013-03",
-     "last_month": "2018-10"
-    },
-    {
-     "artist": "Los Planetas",
-     "song": "Un Buen Dia",
-     "plays": 69,
-     "first_month": "2011-02",
-     "last_month": "2021-04"
-    },
-    {
-     "artist": "Eels",
-     "song": "Beginner's Luck",
-     "plays": 68,
-     "first_month": "2011-01",
-     "last_month": "2021-06"
-    },
-    {
-     "artist": "The Shins",
-     "song": "Caring Is Creepy",
-     "plays": 68,
-     "first_month": "2011-11",
-     "last_month": "2022-08"
-    },
-    {
-     "artist": "The Cinematic Orchestra",
-     "song": "Breathe",
-     "plays": 67,
+     "artist": "The Thermals",
+     "song": "An Ear For Baby",
+     "plays": 57,
      "first_month": "2012-03",
      "last_month": "2021-09"
     },
     {
-     "artist": "Whitney",
-     "song": "Golden Days",
-     "plays": 67,
-     "first_month": "2016-10",
-     "last_month": "2022-07"
+     "artist": "Bombay Bicycle Club",
+     "song": "Leaving Blues",
+     "plays": 56,
+     "first_month": "2012-01",
+     "last_month": "2020-08"
     },
     {
-     "artist": "Drake",
-     "song": "Hold On, We're Going Home",
-     "plays": 66,
-     "first_month": "2013-12",
-     "last_month": "2022-01"
-    },
-    {
-     "artist": "High Highs",
-     "song": "Flowers Bloom",
-     "plays": 66,
-     "first_month": "2012-08",
-     "last_month": "2015-02"
-    },
-    {
-     "artist": "Clint Is Gone",
-     "song": "A Song to Singalong",
-     "plays": 65,
-     "first_month": "2012-02",
-     "last_month": "2021-05"
-    },
-    {
-     "artist": "The War On Drugs",
-     "song": "Red Eyes",
-     "plays": 65,
-     "first_month": "2015-09",
-     "last_month": "2022-01"
-    },
-    {
-     "artist": "LCD Soundsystem",
-     "song": "New York, I Love You but You're Bringing Me Down",
-     "plays": 64,
-     "first_month": "2012-11",
-     "last_month": "2021-03"
-    },
-    {
-     "artist": "Love of Lesbian",
-     "song": "Club de fans de John Boy",
-     "plays": 64,
-     "first_month": "2010-05",
-     "last_month": "2021-04"
-    },
-    {
-     "artist": "Beirut",
-     "song": "Vagabond",
-     "plays": 63,
-     "first_month": "2011-10",
-     "last_month": "2019-03"
-    },
-    {
-     "artist": "Bon Iver",
-     "song": "re:stacks",
-     "plays": 63,
-     "first_month": "2010-09",
-     "last_month": "2019-03"
-    },
-    {
-     "artist": "Death Cab for Cutie",
-     "song": "I Will Follow You into the Dark",
-     "plays": 63,
-     "first_month": "2010-10",
-     "last_month": "2020-05"
+     "artist": "Meursault",
+     "song": "Flittin'",
+     "plays": 56,
+     "first_month": "2012-09",
+     "last_month": "2020-11"
     },
     {
      "artist": "Rosalía",
-     "song": "DI MI NOMBRE - Cap.8: Éxtasis",
-     "plays": 63,
-     "first_month": "2018-11",
-     "last_month": "2022-02"
+     "song": "MALAMENTE - Cap.1: Augurio",
+     "plays": 56,
+     "first_month": "2018-06",
+     "last_month": "2021-08"
     },
     {
-     "artist": "Scissor Sisters",
-     "song": "Laura",
-     "plays": 63,
-     "first_month": "2012-10",
-     "last_month": "2021-10"
+     "artist": "Breakbot Feat. Irfane",
+     "song": "Baby I'm Yours",
+     "plays": 55,
+     "first_month": "2012-08",
+     "last_month": "2020-02"
     },
     {
-     "artist": "Quique González",
-     "song": "Salitre",
-     "plays": 62,
-     "first_month": "2011-09",
-     "last_month": "2021-04"
+     "artist": "Gorillaz",
+     "song": "DARE",
+     "plays": 55,
+     "first_month": "2010-08",
+     "last_month": "2020-10"
     },
     {
-     "artist": "The Libertines",
-     "song": "Last Post on the Bugle",
-     "plays": 62,
+     "artist": "James Blake",
+     "song": "Limit To Your Love",
+     "plays": 55,
+     "first_month": "2011-02",
+     "last_month": "2020-09"
+    },
+    {
+     "artist": "Mando Diao",
+     "song": "Ochrasy - MTV Unplugged",
+     "plays": 55,
+     "first_month": "2011-01",
+     "last_month": "2018-01"
+    },
+    {
+     "artist": "Bon Iver",
+     "song": "Hinnom, TX",
+     "plays": 54,
      "first_month": "2011-10",
-     "last_month": "2021-09"
+     "last_month": "2022-08"
     },
     {
-     "artist": "Lanterns on the Lake",
-     "song": "Blanket Of Leaves",
-     "plays": 61,
-     "first_month": "2012-06",
-     "last_month": "2021-07"
+     "artist": "Bon Iver",
+     "song": "Michicant",
+     "plays": 54,
+     "first_month": "2011-09",
+     "last_month": "2024-06"
     },
     {
-     "artist": "Love",
-     "song": "Alone Again Or",
-     "plays": 61,
-     "first_month": "2012-02",
-     "last_month": "2016-04"
+     "artist": "The Temptations",
+     "song": "My Girl",
+     "plays": 54,
+     "first_month": "2012-03",
+     "last_month": "2023-04"
     },
     {
-     "artist": "Lanterns on the Lake",
-     "song": "Keep On Trying",
-     "plays": 60,
-     "first_month": "2012-06",
-     "last_month": "2021-09"
+     "artist": "Tin Sparrow",
+     "song": "Eileen",
+     "plays": 54,
+     "first_month": "2012-05",
+     "last_month": "2014-04"
+    },
+    {
+     "artist": "Oscar D'León",
+     "song": "Lloraras",
+     "plays": 53,
+     "first_month": "2013-01",
+     "last_month": "2019-10"
+    },
+    {
+     "artist": "The Secret Society",
+     "song": "Parte De Guerra",
+     "plays": 53,
+     "first_month": "2012-07",
+     "last_month": "2013-05"
+    },
+    {
+     "artist": "Deolinda",
+     "song": "Um Contra O Outro - Studio",
+     "plays": 52,
+     "first_month": "2011-06",
+     "last_month": "2018-12"
     },
     {
      "artist": "Miles Davis",
-     "song": "'Round Midnight (feat. John Coltrane, Red Garland, Paul Chambers & Philly Joe Jones)",
-     "plays": 60,
-     "first_month": "2013-07",
-     "last_month": "2020-11"
+     "song": "Blue in Green (feat. John Coltrane & Bill Evans)",
+     "plays": 52,
+     "first_month": "2012-06",
+     "last_month": "2021-01"
+    },
+    {
+     "artist": "The Middle East",
+     "song": "Blood",
+     "plays": 52,
+     "first_month": "2012-02",
+     "last_month": "2023-12"
     }
    ],
    "apple_url": null,
@@ -367,354 +367,95 @@
    "description": "Lo que empezaste a escuchar en los últimos tres meses.",
    "tracks": [
     {
-     "artist": "Bon Iver",
-     "song": "Walk Home",
-     "plays": 11,
-     "first_month": "2025-04",
-     "last_month": "2025-05"
-    },
-    {
-     "artist": "Bon Iver",
-     "song": "Day One (feat. Dijon & Flock of Dimes)",
-     "plays": 9,
-     "first_month": "2025-04",
-     "last_month": "2025-05"
-    },
-    {
-     "artist": "Bon Iver",
-     "song": "Short Story",
-     "plays": 8,
-     "first_month": "2025-04",
-     "last_month": "2025-05"
-    },
-    {
-     "artist": "Repion & Tulsa",
-     "song": "Vienen De Pasárselo Bien Con Tulsa",
-     "plays": 7,
-     "first_month": "2025-03",
-     "last_month": "2025-05"
-    },
-    {
-     "artist": "Oklou",
-     "song": "endless",
-     "plays": 5,
-     "first_month": "2025-03",
-     "last_month": "2025-04"
-    },
-    {
-     "artist": "Mishima",
-     "song": "HdHFMD",
-     "plays": 5,
-     "first_month": "2025-04",
-     "last_month": "2025-04"
-    },
-    {
-     "artist": "DJ Koze",
-     "song": "Buschtaxi",
+     "artist": "Marc Anthony",
+     "song": "Nadie Como Ella",
      "plays": 4,
-     "first_month": "2025-03",
-     "last_month": "2025-03"
+     "first_month": "2026-11",
+     "last_month": "2026-12"
     },
     {
-     "artist": "Santa Salut",
-     "song": "La Presión",
-     "plays": 4,
-     "first_month": "2025-03",
-     "last_month": "2025-03"
-    },
-    {
-     "artist": "Repion",
-     "song": "El Día No Me Da Con Shego (feat. Shego)",
-     "plays": 4,
-     "first_month": "2025-04",
-     "last_month": "2025-05"
-    },
-    {
-     "artist": "Bomba Estéreo, Rawayana & ASTROPICAL",
-     "song": "Llegó El Verano (Sagitario)",
+     "artist": "Natos y Waor, Recycled J & Hijos de la Ruina",
+     "song": "FIRST CLASS",
      "plays": 3,
-     "first_month": "2025-03",
-     "last_month": "2025-04"
-    },
-    {
-     "artist": "DJ Koze & Marley Waters",
-     "song": "Brushcutter",
-     "plays": 3,
-     "first_month": "2025-03",
-     "last_month": "2025-03"
-    },
-    {
-     "artist": "Delaossa",
-     "song": "Nueva Season",
-     "plays": 3,
-     "first_month": "2025-03",
-     "last_month": "2025-03"
-    },
-    {
-     "artist": "Oklou",
-     "song": "family and friends",
-     "plays": 3,
-     "first_month": "2025-03",
-     "last_month": "2025-03"
-    },
-    {
-     "artist": "Oklou",
-     "song": "obvious",
-     "plays": 3,
-     "first_month": "2025-03",
-     "last_month": "2025-03"
-    },
-    {
-     "artist": "Rigoberta Bandini",
-     "song": "KAIMAN",
-     "plays": 3,
-     "first_month": "2025-03",
-     "last_month": "2025-03"
-    },
-    {
-     "artist": "Repion",
-     "song": "Qué Hay De Ti? Con Cora Yako (feat. Cora Yako)",
-     "plays": 3,
-     "first_month": "2025-04",
-     "last_month": "2025-05"
-    },
-    {
-     "artist": "Tacho & Associació Musical Ciutat de Benicarló",
-     "song": "La Bachateta",
-     "plays": 3,
-     "first_month": "2025-04",
-     "last_month": "2025-04"
-    },
-    {
-     "artist": "Repion",
-     "song": "Catarsis",
-     "plays": 3,
-     "first_month": "2025-05",
-     "last_month": "2025-05"
-    },
-    {
-     "artist": "Arce & Al Safir",
-     "song": "Nékora",
-     "plays": 2,
-     "first_month": "2025-03",
-     "last_month": "2025-03"
-    },
-    {
-     "artist": "Bomba Estéreo, Rawayana & ASTROPICAL",
-     "song": "Brinca (Acuario)",
-     "plays": 2,
-     "first_month": "2025-03",
-     "last_month": "2025-04"
-    },
-    {
-     "artist": "Bomba Estéreo, Rawayana & ASTROPICAL",
-     "song": "Calentita (Aries)",
-     "plays": 2,
-     "first_month": "2025-03",
-     "last_month": "2025-04"
-    },
-    {
-     "artist": "DELLAFUENTE",
-     "song": "Sunombre_126bpm_bminor",
-     "plays": 2,
-     "first_month": "2025-03",
-     "last_month": "2025-03"
-    },
-    {
-     "artist": "DJ Koze & Ada",
-     "song": "Unbelievable",
-     "plays": 2,
-     "first_month": "2025-03",
-     "last_month": "2025-03"
-    },
-    {
-     "artist": "DJ Koze, arnim & The Düsseldorf Düsterboys",
-     "song": "Wie schön du bist",
-     "plays": 2,
-     "first_month": "2025-03",
-     "last_month": "2025-03"
-    },
-    {
-     "artist": "FERNANDOCOSTA",
-     "song": "HOY VUELVO A EMPEZAR",
-     "plays": 2,
-     "first_month": "2025-03",
-     "last_month": "2025-03"
-    },
-    {
-     "artist": "Hearts2Hearts",
-     "song": "The Chase",
-     "plays": 2,
-     "first_month": "2025-03",
-     "last_month": "2025-04"
-    },
-    {
-     "artist": "Little Simz",
-     "song": "Flood (feat. Obongjayar & Moonchild Sanelly)",
-     "plays": 2,
-     "first_month": "2025-03",
-     "last_month": "2025-03"
-    },
-    {
-     "artist": "Neska",
-     "song": "Me parte",
-     "plays": 2,
-     "first_month": "2025-03",
-     "last_month": "2025-03"
-    },
-    {
-     "artist": "Oklou & Bladee",
-     "song": "take me by the hand",
-     "plays": 2,
-     "first_month": "2025-03",
-     "last_month": "2025-03"
-    },
-    {
-     "artist": "Pulp",
-     "song": "Like a Friend",
-     "plays": 2,
-     "first_month": "2025-03",
-     "last_month": "2025-03"
-    },
-    {
-     "artist": "Rachel Chinouriri",
-     "song": "Can we talk about Isaac?",
-     "plays": 2,
-     "first_month": "2025-03",
-     "last_month": "2025-04"
-    },
-    {
-     "artist": "Cumpleaños Un Martes",
-     "song": "Himno de Moratalaz",
-     "plays": 2,
-     "first_month": "2025-04",
-     "last_month": "2025-04"
-    },
-    {
-     "artist": "Ella Baila Sola",
-     "song": "Y Quisiera",
-     "plays": 2,
-     "first_month": "2025-04",
-     "last_month": "2025-04"
-    },
-    {
-     "artist": "Julia Cry, 808 Blanco & N. Rizo",
-     "song": "LA ESCUELA",
-     "plays": 2,
-     "first_month": "2025-04",
-     "last_month": "2025-04"
-    },
-    {
-     "artist": "Los Estanques, El Canijo de Jerez & Gualberto",
-     "song": "Lacrime di piombo fuso",
-     "plays": 2,
-     "first_month": "2025-04",
-     "last_month": "2025-04"
-    },
-    {
-     "artist": "Manolo García",
-     "song": "A San Fernando un Ratito a Pie y Otro Caminando",
-     "plays": 2,
-     "first_month": "2025-04",
-     "last_month": "2025-04"
-    },
-    {
-     "artist": "Marta Sánchez",
-     "song": "Desconocida",
-     "plays": 2,
-     "first_month": "2025-04",
-     "last_month": "2025-04"
-    },
-    {
-     "artist": "Moncho Chavea & Morad",
-     "song": "SE FUE",
-     "plays": 2,
-     "first_month": "2025-04",
-     "last_month": "2025-04"
-    },
-    {
-     "artist": "Repion & Rufus T. Firefly",
-     "song": "Viernes Con Rufus T. Firefly",
-     "plays": 2,
-     "first_month": "2025-04",
-     "last_month": "2025-05"
-    },
-    {
-     "artist": "Tacho",
-     "song": "El Fallerisme",
-     "plays": 2,
-     "first_month": "2025-04",
-     "last_month": "2025-04"
-    },
-    {
-     "artist": "The Sounds",
-     "song": "Tony the Beat (Push It) [Single Version]",
-     "plays": 2,
-     "first_month": "2025-04",
-     "last_month": "2025-04"
-    },
-    {
-     "artist": "Ainda",
-     "song": "Recuerdos de Ypacaraí",
-     "plays": 2,
-     "first_month": "2025-05",
-     "last_month": "2025-05"
+     "first_month": "2026-10",
+     "last_month": "2026-10"
     },
     {
      "artist": "Carolina Durante",
-     "song": "Buenos Consejos, Peores Personas",
-     "plays": 2,
-     "first_month": "2025-05",
-     "last_month": "2025-05"
+     "song": "Al Cielo, Devil May Cry",
+     "plays": 3,
+     "first_month": "2026-11",
+     "last_month": "2026-12"
     },
     {
      "artist": "Carolina Durante",
-     "song": "Famoso en tres calles",
-     "plays": 2,
-     "first_month": "2025-05",
-     "last_month": "2025-05"
+     "song": "Cuesta Arriba Sin Frenos",
+     "plays": 3,
+     "first_month": "2026-11",
+     "last_month": "2026-12"
     },
     {
      "artist": "Carolina Durante",
-     "song": "Las Canciones de Juanita",
-     "plays": 2,
-     "first_month": "2025-05",
-     "last_month": "2025-05"
+     "song": "Mi Manera De Vivir",
+     "plays": 3,
+     "first_month": "2026-11",
+     "last_month": "2026-12"
     },
     {
-     "artist": "Daughter of Swords",
-     "song": "Strange",
-     "plays": 2,
-     "first_month": "2025-05",
-     "last_month": "2025-05"
+     "artist": "Fruko y Sus Tesos",
+     "song": "El Preso",
+     "plays": 3,
+     "first_month": "2026-11",
+     "last_month": "2026-12"
     },
     {
-     "artist": "FERNANDOCOSTA & Lia Kali",
-     "song": "POR SI TE VAS",
-     "plays": 2,
-     "first_month": "2025-05",
-     "last_month": "2025-05"
+     "artist": "Fruko y Sus Tesos",
+     "song": "Pura Candela (Original)",
+     "plays": 3,
+     "first_month": "2026-11",
+     "last_month": "2026-12"
     },
     {
-     "artist": "Kacey Musgraves",
-     "song": "Sounds from the Heart of the Woods",
+     "artist": "Daniel Barenboim",
+     "song": "Nocturne No. 7 in C-Sharp Minor, Op. 27, No. 1",
      "plays": 2,
-     "first_month": "2025-05",
-     "last_month": "2025-05"
+     "first_month": "2026-10",
+     "last_month": "2026-10"
     },
     {
-     "artist": "Kiasmos",
-     "song": "Looped (Mixed)",
+     "artist": "Johnny Blue Skies & Sturgill Simpson",
+     "song": "Jupiter's Faerie",
      "plays": 2,
-     "first_month": "2025-05",
-     "last_month": "2025-05"
+     "first_month": "2026-10",
+     "last_month": "2026-10"
     },
     {
-     "artist": "Nilüfer Yanya",
-     "song": "Cold Heart",
+     "artist": "SFDK",
+     "song": "Deuda Moral",
      "plays": 2,
-     "first_month": "2025-05",
-     "last_month": "2025-05"
+     "first_month": "2026-10",
+     "last_month": "2026-11"
+    },
+    {
+     "artist": "Miles Davis & Milt Jackson",
+     "song": "Changes",
+     "plays": 2,
+     "first_month": "2026-11",
+     "last_month": "2026-11"
+    },
+    {
+     "artist": "Paradis",
+     "song": "Garde Le Pour Toi",
+     "plays": 2,
+     "first_month": "2026-11",
+     "last_month": "2026-11"
+    },
+    {
+     "artist": "Richie Ray & Bobby Cruz",
+     "song": "Bomba Cámara",
+     "plays": 2,
+     "first_month": "2026-11",
+     "last_month": "2026-12"
     }
    ],
    "apple_url": null,
@@ -774,6 +515,58 @@
     "love␟alone again or",
     "lanterns on the lake␟keep on trying",
     "miles davis␟'round midnight (feat. john coltrane, red garland, paul chambers & philly joe jones)"
+   ],
+   [
+    "the national␟lemonworld",
+    "the national␟don't swallow the cap",
+    "m83␟midnight city",
+    "the hotelier␟your deep rest",
+    "two door cinema club␟what you know",
+    "modest mouse␟float on",
+    "low␟clarence white",
+    "yeah yeah yeahs␟maps",
+    "j. tillman␟firstborn",
+    "vetusta morla␟los días raros",
+    "babasonicos␟putita",
+    "babasonicos␟un flash",
+    "japandroids␟the nights of wine and roses",
+    "the cinematic orchestra␟familiar ground",
+    "camera obscura␟french navy",
+    "low␟just make it stop",
+    "cruz cafuné␟mango",
+    "deluxe␟historia universal (el amor no es lo que piensas)",
+    "j balvin␟brillo",
+    "vetusta morla␟canción de vuelta",
+    "antònia font␟focs artificials",
+    "high highs␟open season",
+    "kokoshca␟la fuerza",
+    "love␟a house is not a motel",
+    "love of lesbian␟incendios de nieve",
+    "the strokes␟someday",
+    "the tallest man on earth␟you're going back",
+    "future islands␟tin man",
+    "jamiroquai␟virtual insanity - remastered",
+    "meursault␟dearly distracted",
+    "nils frahm␟you",
+    "phoenix␟lisztomania",
+    "the cinematic orchestra␟child song",
+    "the thermals␟an ear for baby",
+    "bombay bicycle club␟leaving blues",
+    "meursault␟flittin'",
+    "rosalía␟malamente - cap.1: augurio",
+    "breakbot feat. irfane␟baby i'm yours",
+    "gorillaz␟dare",
+    "james blake␟limit to your love",
+    "mando diao␟ochrasy - mtv unplugged",
+    "bon iver␟hinnom, tx",
+    "bon iver␟michicant",
+    "the temptations␟my girl",
+    "tin sparrow␟eileen",
+    "oscar d'león␟lloraras",
+    "the secret society␟parte de guerra",
+    "deolinda␟um contra o outro - studio",
+    "miles davis␟blue in green (feat. john coltrane & bill evans)",
+    "the middle east␟blood"
    ]
   ]
  }
